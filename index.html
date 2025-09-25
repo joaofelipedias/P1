@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Plataforma de Mentorias</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="header hidden">
+        <div class="header-content">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+            <h1 class="logo">EduConnect</h1>
+            <nav class="nav">
+                <a href="#/dashboard" class="nav-link">Dashboard</a>
+                <a href="#/grupos" class="nav-link">Meus Grupos</a>
+                <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Side Menu -->
+    <div id="sideMenu" class="side-menu hidden">
+        <div class="side-menu-header">
+            <h3 id="userWelcome">Bem-vindo!</h3>
+            <button id="closeSideMenu" class="close-menu-btn">&times;</button>
+        </div>
+        <nav class="side-nav">
+            <a href="#/dashboard" class="side-nav-link" data-icon="📚">Dashboard</a>
+            <a href="#/grupos" class="side-nav-link" data-icon="👥">Meus Grupos</a>
+            <button id="sideLogoutBtn" class="side-nav-btn" data-icon="🚪">Sair</button>
+        </nav>
+    </div>
+
+    <!-- Menu Overlay -->
+    <div id="menuOverlay" class="menu-overlay hidden"></div>
+
+    <!-- Main Container -->
+    <main id="app" class="container">
+        <!-- Welcome Page -->
+        <div id="welcomePage" class="page">
+            <div class="welcome-container">
+                <div class="welcome-content">
+                    <h1 class="welcome-title">EduConnect</h1>
+                    <p class="welcome-subtitle">Conecte-se com mentores e acelere seu aprendizado</p>
+                    <div class="welcome-features">
+                        <div class="feature">
+                            <span class="feature-icon">🎯</span>
+                            <span class="feature-text">Mentores especializados</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">👥</span>
+                            <span class="feature-text">Grupos de estudo</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">📈</span>
+                            <span class="feature-text">Acompanhe seu progresso</span>
+                        </div>
+                    </div>
+                    <div class="welcome-actions">
+                        <button id="welcomeLoginBtn" class="btn btn-primary btn-large">Entrar</button>
+                        <button id="welcomeSignupBtn" class="btn btn-outline btn-large">Cadastrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page hidden">
+            <div class="auth-container">
+                <h2>Login - EduConnect</h2>
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">E-mail:</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Senha:</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+                <p class="auth-switch">
+                    Não tem conta? <a href="#/signup">Cadastre-se aqui</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div id="signupPage" class="page hidden">
+            <div class="auth-container">
+                <h2>Cadastro - EduConnect</h2>
+                <form id="signupForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="signupName">Nome completo:</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">E-mail:</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Senha:</label>
+                        <input type="password" id="signupPassword" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Cadastrar</button>
+                </form>
+                <p class="auth-switch">
+                    Já tem conta? <a href="#/login">Faça login aqui</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page hidden">
+            <div class="page-header">
+                <h2>Mentorias Disponíveis</h2>
+                <p>Explore as mentorias e encontre a ideal para você!</p>
+            </div>
+            <div id="mentoriasGrid" class="cards-grid">
+                <!-- Cards de mentorias serão renderizados aqui -->
+            </div>
+        </div>
+
+        <!-- Grupos Page -->
+        <div id="gruposPage" class="page hidden">
+            <div class="page-header">
+                <h2>Grupos de Estudo</h2>
+                <button id="createGroupBtn" class="btn btn-primary">Criar Novo Grupo</button>
+            </div>
+            
+            <!-- Criar Grupo Form -->
+            <div id="createGroupForm" class="form-container hidden">
+                <h3>Criar Grupo de Estudo</h3>
+                <form id="groupForm" class="group-form">
+                    <div class="form-group">
+                        <label for="groupName">Nome do Grupo:</label>
+                        <input type="text" id="groupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupMentoria">Selecione a Mentoria:</label>
+                        <select id="groupMentoria" required>
+                            <option value="">Escolha uma mentoria...</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Criar Grupo</button>
+                        <button type="button" id="cancelGroupBtn" class="btn btn-secondary">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Lista de Grupos -->
+            <div id="gruposList" class="groups-list">
+                <!-- Grupos serão renderizados aqui -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

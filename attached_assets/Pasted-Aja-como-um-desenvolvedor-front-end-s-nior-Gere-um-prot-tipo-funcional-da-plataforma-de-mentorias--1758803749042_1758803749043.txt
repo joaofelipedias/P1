@@ -1,0 +1,66 @@
+Aja como um desenvolvedor front-end sênior. Gere um protótipo funcional da plataforma de mentorias “EduConnect” usando **apenas HTML, CSS e JavaScript puro** (sem frameworks), pronto para rodar no **Replit**. 
+
+Quero que você responda entregando os **ARQUIVOS SEPARADOS**, neste formato:
+- ```file:index.html``` (conteúdo)
+- ```file:styles.css``` (conteúdo)
+- ```file:app.js``` (conteúdo)
+- ```file:data.js``` (conteúdo)
+
+### Requisitos do MVP
+1) **Autenticação (localStorage)**
+   - Cadastro: nome, e-mail, senha (validar formato; bloquear e-mail duplicado)
+   - Login: valida credenciais; mantém sessão em `localStorage` como `currentUser`
+   - Logout: limpar sessão e voltar ao login
+   - Guardas de rota: se não logado, redirecionar para `#/login`
+2) **Mentorias (mock)**
+   - `data.js` com array de mentorias: `{id, titulo, area, mentor, horario}`
+   - Página **Dashboard** lista cards com título, mentor, área e horário
+3) **Grupos de Estudo**
+   - Criar grupo: nome do grupo + seleção de mentoria
+   - Persistir em `localStorage` na chave `grupos` com `{id, nome, mentoriaId, ownerId, membros: []}`
+   - “Meus grupos”: listar grupos onde o usuário logado é membro
+4) **Roteamento simples por hash**
+   - Rotas: `#/login`, `#/signup`, `#/dashboard`, `#/grupos`
+5) **UX/UI**
+   - Layout limpo e **responsivo (mobile-first)**
+   - Estados e feedbacks (toasts/alertas) de sucesso/erro
+   - Acessibilidade básica: labels em inputs, contraste ok, foco visível
+6) **Organização do código**
+   - Separar HTML/CSS/JS e `data.js`
+   - Comentários explicando trechos importantes
+   - Nenhuma dependência externa obrigatória
+
+### Conteúdo mínimo de cada arquivo
+
+**index.html**
+- Estrutura com header simples, container para páginas (renderizadas via JS), links para `styles.css`, `app.js` e `data.js`
+- Templates ou containers para: Login, Cadastro, Dashboard (cards de mentorias), Criar Grupo, Meus Grupos
+
+**styles.css**
+- Estilos claros e responsivos: grid de cards, formulários, botões, barra superior
+- Media query para ~360–420px
+- Classes utilitárias: `.hidden`, `.btn`, `.card`, `.toast` etc.
+
+**data.js**
+- `const MENTORIAS = [{ id: 1, titulo: "HTML do Zero", area: "Frontend", mentor: "Ana", horario: "Ter 19h"}, ...];`
+
+**app.js**
+- Funções de storage: `getUsers()`, `saveUsers()`, `getCurrentUser()`, `setCurrentUser()`, `getGrupos()`, `saveGrupos()`
+- Auth: `handleSignup()`, `handleLogin()`, `handleLogout()`
+- Rotas: `initRouter()` observando `window.onhashchange`
+- Renderizações: `renderLogin()`, `renderSignup()`, `renderDashboard()`, `renderGrupos()`
+- Mentorias: `renderCardsMentorias(MENTORIAS)`
+- Grupos: `handleCreateGrupo()`, `renderMeusGrupos()`
+- Utilitários: `toast(msg, type)`, `hashTo(route)`
+
+### Critérios de Aceite (testar antes de finalizar)
+- Cadastro bloqueia e-mail duplicado; mostra mensagem adequada
+- Login cria `currentUser` e redireciona para `#/dashboard`
+- Sem sessão, acessar rota protegida redireciona ao login
+- Dashboard mostra cards das mentorias a partir de `MENTORIAS`
+- Criar grupo salva em `localStorage` e aparece em “Meus grupos”
+- Layout utilizável no celular (≈ 360px)
+
+### No final da resposta, inclua:
+- **Instruções rápidas de uso** (como colar os arquivos no Replit e rodar)
+- **Dicas** de como adicionar novas mentorias em `data.js` e como resetar `localStorage`
